@@ -1,0 +1,22 @@
+{
+  "name": "@context-capsule/cli",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Command-line interface for Context Capsule",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "context-capsule": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@context-capsule/core": "workspace:*",
+    "commander": "^13.1.0"
+  }
+}
