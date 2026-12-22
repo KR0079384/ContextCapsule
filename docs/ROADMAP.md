@@ -11,8 +11,8 @@
 
 ## Phase 1: Core Schemas & Deterministic Artifact Engine (Milestone 1)
 
-- [ ] `RawConversation` Zod schema and validator
-- [ ] `ContextCapsuleV1` Zod schema and versioned migration hook
+- [x] `RawConversation` Zod schema and validator
+- [x] `ContextCapsuleV1` Zod schema and versioned migration hook
 - [ ] Deterministic message normalization
 - [ ] Code artifact extraction and content hashing
 - [ ] Artifact deduplication and revision/superseded tracking

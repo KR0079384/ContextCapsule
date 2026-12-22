@@ -1,4 +1,9 @@
 /**
- * Source-anchored provenance tracking back to original conversation messages.
+ * Source-anchored provenance tracking and cross-document validation.
  */
-export {};
+export {
+  validateCapsuleProvenance,
+  type ProvenanceIssueCode,
+  type ProvenanceValidationIssue,
+  type ProvenanceValidationResult
+} from "./validate.js";

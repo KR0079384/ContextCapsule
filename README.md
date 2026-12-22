@@ -61,11 +61,11 @@ flowchart LR
 
 - **Implemented now:**
   - `pnpm` TypeScript monorepo (`@context-capsule/core`, `@context-capsule/cli`)
-  - Strict TypeScript configuration, ESLint, Prettier, Vitest smoke tests, and GitHub Actions CI
-  - Foundational architecture, PRD, validation strategy, and roadmap documentation
+  - Strict TypeScript configuration, ESLint, Prettier, Vitest test suite, and GitHub Actions CI
+  - `RawConversation` (`1.0.0`) and `ContextCapsuleV1` (`1.0.0`) Zod schemas, inferred TypeScript types, and cross-document provenance validation (`validateCapsuleProvenance`)
+  - Foundational architecture, PRD, schema, validation strategy, and roadmap documentation
 - **Planned / in progress:**
-  - `RawConversation` and `ContextCapsuleV1` Zod schemas
-  - Deterministic normalization, artifact extraction/deduplication, and provenance validation
+  - Deterministic normalization, artifact extraction/deduplication
   - Semantic extraction interface, Continue / Fresh Eyes policies, and Markdown / JSON / XML compilers
   - CLI processing/export commands and fixture-based regression tests
 
@@ -99,6 +99,7 @@ For detailed design specifications, see:
 
 - [Product Requirements Document (PRD)](docs/PRD.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Data Contracts & Schemas](docs/SCHEMAS.md)
 - [Validation & Testing Strategy](docs/VALIDATION.md)
 - [Roadmap](docs/ROADMAP.md)
 

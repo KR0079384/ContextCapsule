@@ -1,9 +1,9 @@
 # Context Capsule — Project Progress Tracker
 
 - **Project Name:** Context Capsule (`https://github.com/KR0079384/ContextCapsule`)
-- **Current Version / Milestone:** `v0.1.0` (Phase 1 Foundation Complete → Milestone 1 Next)
-- **Overall Status:** In Progress (Repository foundation & documentation complete; core engine & CLI not yet implemented)
-- **Last Updated:** 2026-12-21
+- **Current Version / Milestone:** `v0.1.0` (Phase 1 Foundation, Phase 2 Core Schemas & Phase 3 Normalization Complete → Phase 4 Artifact Extraction Next)
+- **Overall Status:** In Progress (Core schemas, cross-document provenance validation, and conversation ingestion/normalization complete; artifact extraction, semantic extraction, compilers, and CLI pending)
+- **Last Updated:** 2026-12-22
 - **Project Objective:** Build an open-source, local-first state compiler for AI conversations that transforms raw/normalized transcripts into verifiable, source-anchored `ContextCapsuleV1` packages for model-to-model and workflow handoffs.
 
 ### Definition of Done (v0.1.0)
@@ -26,10 +26,10 @@ Context Capsule `v0.1.0` is ready to ship when:
 | Metric                       | Count                 |
 | ---------------------------- | --------------------- |
 | **Total Tasks**              | 66                    |
-| **Completed Tasks (`[x]`)**  | 12                    |
-| **Incomplete Tasks (`[ ]`)** | 54                    |
+| **Completed Tasks (`[x]`)**  | 26                    |
+| **Incomplete Tasks (`[ ]`)** | 40                    |
 | **Blocked Tasks**            | 0                     |
-| **Completion Percentage**    | **18.2%** (`12 / 66`) |
+| **Completion Percentage**    | **39.4%** (`26 / 66`) |
 
 > **Audit Note:** Only items verified as genuinely implemented in the repository (passing `pnpm build` and `pnpm check`) are marked `[x]`. Placeholder module files (`export {}`) and smoke tests are not counted as feature completion.
 
@@ -60,38 +60,38 @@ Context Capsule `v0.1.0` is ready to ship when:
 ## Phase 2: Core Schemas & Data Contracts
 
 - **Objective:** Define versioned, runtime-validated Zod schemas and TypeScript types for incoming conversations and compiled `ContextCapsuleV1` packages.
-- **Status:** Not Started
+- **Status:** Completed
 - **Dependencies / Prerequisites:** Phase 1.
 - **Deliverables:** `packages/core/src/schema/` schemas, inferred types, version guard/migration hook, and schema unit tests.
 - **Verification Criteria:** Valid payloads parse cleanly; malformed payloads, empty conversations, unverified-decision misuse, and unsupported capsule versions fail with structured Zod errors.
 
 ### Checklist
 
-- [ ] Define `RawConversation` Zod schema (`id`, optional `provider`/`model`, ordered `messages` with `index`, `role`, `content`, optional `timestamp`/metadata) in `packages/core/src/schema/`
-- [ ] Implement `parseRawConversation` validator with actionable error formatting and empty-conversation handling
-- [ ] Define `ContextCapsuleV1` Zod schema (`version: "1.0.0"`, `projectGoal`, `constraints`, `confirmedDecisions`, `rejectedPaths`, `activeArtifacts` / `artifacts`, `openBlockers`, `nextStep`, `sourceReferences`)
-- [ ] Encode verification status (`unverified` / `proposed` vs. `user_verified` / `confirmed`) so assistant proposals cannot silently become confirmed decisions
-- [ ] Require rejection context/rationale on `rejectedPaths` and provenance references on extracted items
-- [ ] Implement capsule version check and migration registry hook for future `v1` → `v2` upgrades
-- [ ] Add unit tests in `packages/core/test/` covering valid schemas, invalid payloads, empty conversations, unverified decisions, and incorrect capsule versions
+- [x] Define `RawConversation` Zod schema (`id`, optional `provider`/`model`, ordered `messages` with `index`, `role`, `content`, optional `timestamp`/metadata) in `packages/core/src/schema/` (`packages/core/src/schema/conversation.schema.ts`)
+- [x] Implement `parseRawConversation` validator with actionable error formatting and empty-conversation handling (`packages/core/src/schema/conversation.schema.ts`, `packages/core/src/schema/common.schema.ts`)
+- [x] Define `ContextCapsuleV1` Zod schema (`version: "1.0.0"`, `projectGoal`, `constraints`, `confirmedDecisions`, `rejectedPaths`, `activeArtifacts` / `artifacts`, `openBlockers`, `nextStep`, `sourceReferences`) (`packages/core/src/schema/capsule.schema.ts`)
+- [x] Encode verification status (`unverified` / `proposed` vs. `user_verified` / `confirmed`) so assistant proposals cannot silently become confirmed decisions (`packages/core/src/schema/common.schema.ts`, `packages/core/src/schema/capsule.schema.ts`)
+- [x] Require rejection context/rationale on `rejectedPaths` and provenance references on extracted items (`packages/core/src/schema/capsule.schema.ts`)
+- [x] Implement capsule version check and migration registry hook for future `v1` → `v2` upgrades (`packages/core/src/schema/capsule.schema.ts`)
+- [x] Add unit tests in `packages/core/test/` covering valid schemas, invalid payloads, empty conversations, unverified decisions, and incorrect capsule versions (`packages/core/test/conversation.schema.test.ts`, `packages/core/test/capsule.schema.test.ts`)
 
 ---
 
 ## Phase 3: Conversation Ingestion & Normalization
 
 - **Objective:** Deterministically normalize incoming conversations into a canonical structure ready for artifact and semantic processing.
-- **Status:** Not Started
+- **Status:** Completed
 - **Dependencies / Prerequisites:** Phase 2 (`RawConversation` schema).
-- **Deliverables:** `packages/core/src/normalization/` normalizer functions and unit tests.
+- **Deliverables:** `packages/core/src/normalization/` normalizer functions, input adapter boundary, JSON ingestion helpers, and unit tests.
 - **Verification Criteria:** Deterministic, idempotent normalization verified across line endings, whitespace, timestamps, and message indexing.
 
 ### Checklist
 
-- [ ] Implement deterministic message line-ending (`\r\n` → `\n`) and whitespace normalization in `packages/core/src/normalization/`
-- [ ] Normalize message roles, sequential indices, and optional message IDs/timestamps
-- [ ] Handle edge cases: empty message content, missing optional metadata, and non-contiguous indices
-- [ ] Define provider adapter boundary (or initial JSON adapters per Open Decision #1) without coupling core logic to a single AI provider
-- [ ] Add unit tests in `packages/core/test/` verifying idempotent normalization and edge-case rejection/handling
+- [x] Implement deterministic message line-ending (`\r\n` → `\n`) and whitespace normalization in `packages/core/src/normalization/` (`packages/core/src/normalization/normalize.ts`)
+- [x] Normalize message roles, sequential indices, and optional message IDs/timestamps (`packages/core/src/normalization/normalize.ts`, `packages/core/src/normalization/types.ts`)
+- [x] Handle edge cases: empty message content, missing optional metadata, and non-contiguous indices (`packages/core/src/normalization/normalize.ts`, `packages/core/src/normalization/ingest.ts`)
+- [x] Define provider adapter boundary (or initial JSON adapters per Open Decision #1) without coupling core logic to a single AI provider (`packages/core/src/normalization/adapter.ts`)
+- [x] Add unit tests in `packages/core/test/` verifying idempotent normalization and edge-case rejection/handling (`packages/core/test/normalization.test.ts`)
 
 ---
 
@@ -137,15 +137,15 @@ Context Capsule `v0.1.0` is ready to ship when:
 ## Phase 6: Provenance & Capsule Assembly
 
 - **Objective:** Assemble validated `ContextCapsuleV1` objects with strict, verified source-anchored provenance.
-- **Status:** Not Started
+- **Status:** In Progress
 - **Dependencies / Prerequisites:** Phase 2, Phase 4, Phase 5.
 - **Deliverables:** `packages/core/src/provenance/` validator, capsule assembler, and unit tests.
 - **Verification Criteria:** Every assembled capsule passes `ContextCapsuleV1` Zod validation; any out-of-bounds or dangling source reference is rejected.
 
 ### Checklist
 
-- [ ] Implement `SourceReference` validation against normalized conversation message indices/IDs in `packages/core/src/provenance/`
-- [ ] Reject dangling, negative, or out-of-bounds source references with clear diagnostic errors
+- [x] Implement `SourceReference` validation against normalized conversation message indices/IDs in `packages/core/src/provenance/` (`packages/core/src/provenance/validate.ts`, `packages/core/test/provenance.test.ts`)
+- [x] Reject dangling, negative, or out-of-bounds source references with clear diagnostic errors (`packages/core/src/provenance/validate.ts`, `packages/core/test/provenance.test.ts`)
 - [ ] Implement deterministic capsule assembly combining normalized metadata, deduplicated artifacts, semantic state, and provenance
 - [ ] Validate every assembled capsule against `ContextCapsuleV1` before returning
 - [ ] Add unit tests in `packages/core/test/` for valid provenance chains and invalid/dangling reference rejection
