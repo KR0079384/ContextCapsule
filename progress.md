@@ -1,8 +1,8 @@
 # Context Capsule — Project Progress Tracker
 
 - **Project Name:** Context Capsule (`https://github.com/KR0079384/ContextCapsule`)
-- **Current Version / Milestone:** `v0.1.0` (Phase 1 Foundation, Phase 2 Core Schemas & Phase 3 Normalization Complete → Phase 4 Artifact Extraction Next)
-- **Overall Status:** In Progress (Core schemas, cross-document provenance validation, and conversation ingestion/normalization complete; artifact extraction, semantic extraction, compilers, and CLI pending)
+- **Current Version / Milestone:** `v0.1.0` (Phase 1 Foundation, Phase 2 Core Schemas, Phase 3 Normalization & Phase 4 Artifact Extraction Complete → Phase 5 Semantic Extraction Next)
+- **Overall Status:** In Progress (Core schemas, cross-document provenance validation, conversation ingestion/normalization, and deterministic artifact extraction/deduplication/revision tracking complete; semantic extraction, compilers, and CLI pending)
 - **Last Updated:** 2026-12-22
 - **Project Objective:** Build an open-source, local-first state compiler for AI conversations that transforms raw/normalized transcripts into verifiable, source-anchored `ContextCapsuleV1` packages for model-to-model and workflow handoffs.
 
@@ -26,10 +26,10 @@ Context Capsule `v0.1.0` is ready to ship when:
 | Metric                       | Count                 |
 | ---------------------------- | --------------------- |
 | **Total Tasks**              | 66                    |
-| **Completed Tasks (`[x]`)**  | 26                    |
-| **Incomplete Tasks (`[ ]`)** | 40                    |
+| **Completed Tasks (`[x]`)**  | 34                    |
+| **Incomplete Tasks (`[ ]`)** | 32                    |
 | **Blocked Tasks**            | 0                     |
-| **Completion Percentage**    | **39.4%** (`26 / 66`) |
+| **Completion Percentage**    | **51.5%** (`34 / 66`) |
 
 > **Audit Note:** Only items verified as genuinely implemented in the repository (passing `pnpm build` and `pnpm check`) are marked `[x]`. Placeholder module files (`export {}`) and smoke tests are not counted as feature completion.
 
@@ -98,21 +98,21 @@ Context Capsule `v0.1.0` is ready to ship when:
 ## Phase 4: Artifact Extraction & Deduplication
 
 - **Objective:** Deterministically extract code artifacts, compute content hashes, deduplicate identical blocks, and preserve revision/superseded history.
-- **Status:** Not Started
+- **Status:** Completed
 - **Dependencies / Prerequisites:** Phase 3 (`NormalizedConversation`).
 - **Deliverables:** `packages/core/src/artifacts/` extractor, hasher, deduplicator, revision linker, and unit tests.
 - **Verification Criteria:** Identical blocks deduplicate by SHA-256 hash; multi-revision artifacts preserve `supersedes`/`supersededBy` links without blindly marking the latest block as active.
 
 ### Checklist
 
-- [ ] Implement deterministic fenced code block parser (language, info string, filename hints, content, message index/span) in `packages/core/src/artifacts/`
-- [ ] Implement filename extraction and path normalization (handling POSIX/Windows separators and casing)
-- [ ] Implement SHA-256 content hashing for extracted code blocks
-- [ ] Implement exact-content deduplication across turns while preserving all source message references
-- [ ] Implement revision grouping and `supersedes` / `supersededBy` linking for multi-revision artifacts
-- [ ] Ensure later code blocks are not automatically marked as the confirmed active version (preserve explicit active/unverified status)
-- [ ] Handle missing filenames and ambiguous artifact identity (e.g., same basename in different paths or unnamed snippets)
-- [ ] Add unit tests in `packages/core/test/` covering missing filenames, duplicates, multiple revisions, and ambiguous identity
+- [x] Implement deterministic fenced code block parser (language, info string, filename hints, content, message index/span) in `packages/core/src/artifacts/` (`packages/core/src/artifacts/extractor.ts`, `packages/core/src/artifacts/filename.ts`)
+- [x] Implement filename extraction and path normalization (handling POSIX/Windows separators and casing) (`packages/core/src/artifacts/filename.ts`)
+- [x] Implement SHA-256 content hashing for extracted code blocks (`packages/core/src/artifacts/hasher.ts`)
+- [x] Implement exact-content deduplication across turns while preserving all source message references (`packages/core/src/artifacts/deduplicator.ts`)
+- [x] Implement revision grouping and `supersedes` / `supersededBy` linking for multi-revision artifacts (`packages/core/src/artifacts/revisions.ts`)
+- [x] Ensure later code blocks are not automatically marked as the confirmed active version (preserve explicit active/unverified status) (`packages/core/src/artifacts/revisions.ts`)
+- [x] Handle missing filenames and ambiguous artifact identity (e.g., same basename in different paths or unnamed snippets) (`packages/core/src/artifacts/identity.ts`, `packages/core/src/artifacts/revisions.ts`)
+- [x] Add unit tests in `packages/core/test/` covering missing filenames, duplicates, multiple revisions, and ambiguous identity (`packages/core/test/artifacts.test.ts`)
 
 ---
 
